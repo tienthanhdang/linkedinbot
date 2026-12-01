@@ -1,0 +1,26 @@
+name = "linkedin-bot"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# KV luu bai viet, token LinkedIn, nhat ky.
+# Wrangler tu tao namespace khi deploy lan dau neu bo trong "id".
+# Neu deploy bao loi thieu id: chay `npx wrangler kv namespace create BOT` roi dan id vao day.
+[[kv_namespaces]]
+binding = "BOT"
+
+# Thu 2, 4, 6 luc 08:45 gio Viet Nam (= 01:45 UTC)
+[triggers]
+crons = ["45 1 * * MON,WED,FRI"]
+
+[vars]
+AUTO_PUBLISH = "false"          # "true" = soan xong dang luon, khong can duyet
+MIN_PENDING_DRAFTS = "2"
+LINKEDIN_API_VERSION = "202611"
+ANTHROPIC_MODEL = "claude-sonnet-5-5"
+CTA_LINK = "https://lnkd.in/gzUnhzr5"
+
+# Secrets (KHONG ghi vao day) - dat bang lenh:
+#   npx wrangler secret put LINKEDIN_CLIENT_ID
+#   npx wrangler secret put LINKEDIN_CLIENT_SECRET
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put ADMIN_PASSWORD

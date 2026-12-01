@@ -1,0 +1,9 @@
+.env
+token.json
+bot.log
+.venv/
+__pycache__/
+python/queue/*/*.md
+node_modules/
+.wrangler/
+.dev.vars
